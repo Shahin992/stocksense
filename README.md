@@ -45,7 +45,7 @@ React + TypeScript + Vite frontend for an inventory and order management system.
 
 - Node.js 20+ (recommended)
 - npm 10+ (recommended)
-- Running backend API at `http://localhost:5000`
+- Running backend API at `https://stocksense-server.vercel.app`
 
 ## Installation
 
@@ -56,13 +56,25 @@ React + TypeScript + Vite frontend for an inventory and order management system.
 npm install
 ```
 
-3. Start development server:
+3. Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+4. Set your API base URL in `.env`:
+
+```env
+VITE_API_BASE_URL=https://stocksense-server.vercel.app/api
+```
+
+5. Start development server:
 
 ```bash
 npm run dev
 ```
 
-4. Open the app from the URL shown in terminal (usually `http://localhost:5173`).
+6. Open the app from the URL shown in terminal (usually `http://localhost:5173`).
 
 ## Available Scripts
 
@@ -73,11 +85,13 @@ npm run dev
 
 ## Backend/API Requirements
 
-This frontend currently uses hardcoded API URLs:
+This frontend uses an environment-driven API base URL:
 
-- RTK Query base URL: `http://localhost:5000/api`
-  - configured in [src/redux/api/baseApi.ts](/home/shahin983/Projects/SIO/Frontend/src/redux/api/baseApi.ts)
-- Login/signup requests in [src/pages/Login.tsx](/home/shahin983/Projects/SIO/Frontend/src/pages/Login.tsx)
+- `VITE_API_BASE_URL` from `.env` (example in `.env.example`)
+- consumed in [env.ts](/home/shahin983/Projects/SIO/Frontend/src/config/env.ts)
+- used by:
+  - [baseApi.ts](/home/shahin983/Projects/SIO/Frontend/src/redux/api/baseApi.ts)
+  - [Login.tsx](/home/shahin983/Projects/SIO/Frontend/src/pages/Login.tsx)
 
 Expected backend endpoints used by the frontend:
 
@@ -135,4 +149,3 @@ src/
 ## Notes
 
 - The project currently uses permissive `any` types in several API/UI areas; adding strict DTO interfaces is a good next hardening step.
-- API base URL is not environment-driven yet; if needed, move URLs to Vite env vars.

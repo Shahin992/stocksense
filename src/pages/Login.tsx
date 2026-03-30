@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux';
 import { setUser } from '../redux/features/authSlice';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/env';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -27,7 +28,7 @@ export default function Login() {
       if (isSignup) {
         try {
           // Attempt to create user first if signup
-          await axios.post('http://localhost:5000/api/users/create-user', {
+          await axios.post(`${API_BASE_URL}/users/create-user`, {
             name: currName,
             email: currEmail,
             password: currPassword,
@@ -44,7 +45,7 @@ export default function Login() {
         return;
       }
       
-      const res = await axios.post('http://localhost:5000/api/auth/login', {
+      const res = await axios.post(`${API_BASE_URL}/auth/login`, {
         email: currEmail,
         password: currPassword,
       });
